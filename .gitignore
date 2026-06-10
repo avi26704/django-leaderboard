@@ -1,0 +1,36 @@
+# --- Python and Virtual Environments ---
+venv/
+.venv/
+env/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+pip-log.txt
+pip-delete-this-directory.txt
+
+# --- Django Specific ---
+db.sqlite3
+db.sqlite3-journal
+/media/
+/static/
+/staticfiles/
+.elasticbeanstalk/
+
+# --- Environment Variables & Secrets ---
+.env
+.env.local
+.env.*.local
+secrets.json
+
+# --- Editors and OS Files ---
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
+.DS_Store
+Thumbs.db

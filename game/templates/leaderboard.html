@@ -1,0 +1,436 @@
+{% extends "base.html" %}
+
+{% block title %}
+Game Leaderboard
+{% endblock %}
+
+{% block content %}
+
+<style>
+
+body{
+    background-color: #8e89bf;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+.main-container{
+    width: 92%;
+    margin: 40px auto;
+
+    background: linear-gradient(
+        90deg,
+        #080d35,
+        #0a0f45,
+        #12145e
+    );
+
+    border-radius: 28px;
+
+    padding: 40px;
+
+    color: white;
+
+    box-shadow:
+        0px 10px 30px rgba(0,0,0,0.35);
+}
+
+
+/* Heading */
+
+.top-section{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.heading{
+    font-size: 42px;
+    font-weight: bold;
+
+    text-align: center;
+
+    letter-spacing: 2px;
+
+    color: white;
+
+    padding-bottom: 10px;
+}
+
+
+/* Search Section */
+
+.search-section{
+
+    margin-top: 40px;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 15px;
+
+    flex-wrap: wrap;
+}
+
+.search-section input{
+
+    width: 260px;
+
+    padding: 14px;
+
+    border-radius: 12px;
+
+    border: none;
+
+    outline: none;
+
+    font-size: 16px;
+
+    background-color: rgba(255,255,255,0.12);
+
+    color: white;
+}
+
+.search-section input::placeholder{
+    color: #d3d3d3;
+}
+
+.search-section button{
+
+    background: linear-gradient(
+        90deg,
+        #ff845c,
+        #ffb36b
+    );
+
+    color: white;
+
+    border: none;
+
+    padding: 14px 24px;
+
+    border-radius: 12px;
+
+    cursor: pointer;
+
+    font-size: 16px;
+
+    font-weight: bold;
+
+    transition: 0.3s;
+
+    box-shadow:
+        0px 0px 15px rgba(255,132,92,0.45);
+}
+
+.search-section button:hover{
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0px 0px 25px rgba(255,132,92,0.7);
+}
+
+
+/* Game Title */
+
+.game-title{
+
+    margin: 45px auto 20px auto;
+
+    width: fit-content;
+
+    padding: 16px 40px;
+
+    font-size: 30px;
+
+    font-weight: bold;
+
+    letter-spacing: 1px;
+
+    border-radius: 18px;
+
+    background: linear-gradient(
+        90deg,
+        #ff845c,
+        #ffb36b
+    );
+
+    color: white;
+
+    text-transform: uppercase;
+
+}
+
+
+/* Leaderboard Table */
+
+.leaderboard-table{
+
+    width: 100%;
+
+    margin-top: 35px;
+
+    border-collapse: collapse;
+
+    overflow: hidden;
+
+    border-radius: 18px;
+}
+
+.leaderboard-table th{
+
+    background-color: rgba(255,255,255,0.15);
+
+    padding: 18px;
+
+    font-size: 18px;
+
+    letter-spacing: 1px;
+}
+
+.leaderboard-table td{
+
+    padding: 18px;
+
+    text-align: center;
+
+    background-color: rgba(255,255,255,0.06);
+
+    font-size: 16px;
+}
+
+.leaderboard-table tr:hover td{
+
+    background-color: rgba(255,255,255,0.12);
+
+    transition: 0.2s;
+}
+
+
+/* Rank Badge */
+
+.rank-badge{
+
+    background: linear-gradient(
+        90deg,
+        #ff845c,
+        #ffb36b
+    );
+
+    padding: 8px 16px;
+
+    border-radius: 50px;
+
+    font-weight: bold;
+
+}
+
+
+/* Empty State */
+
+.no-data{
+
+    text-align: center;
+
+    margin-top: 50px;
+
+    font-size: 22px;
+
+    color: #d9d9d9;
+}
+
+/* Responsive Design */
+
+@media(max-width: 768px){
+
+    .main-container{
+
+        width: 95%;
+
+        padding: 20px;
+    }
+
+    .heading{
+
+        font-size: 28px;
+    }
+
+    .game-title{
+
+        font-size: 20px;
+
+        padding: 12px 22px;
+
+        text-align: center;
+    }
+
+    .search-section{
+
+        flex-direction: column;
+
+        align-items: center;
+    }
+
+    .search-section input{
+
+        width: 90%;
+    }
+
+    .search-section button{
+
+        width: 90%;
+    }
+
+    .leaderboard-table{
+
+        display: block;
+
+        overflow-x: auto;
+
+        white-space: nowrap;
+    }
+
+    .leaderboard-table th,
+    .leaderboard-table td{
+
+        font-size: 14px;
+
+        padding: 12px;
+    }
+
+    .rank-badge{
+
+        padding: 6px 12px;
+    }
+
+    .no-data{
+
+        font-size: 18px;
+    }
+}
+
+</style>
+
+
+<div class="main-container">
+
+    <!-- Heading -->
+
+    <div class="top-section">
+
+        <div class="heading">
+            LEADERBOARD
+        </div>
+
+    </div>
+
+
+    <!-- Search Form -->
+
+    <form method="GET" class="search-section">
+
+    <input
+        type="number"
+        name="game_id"
+        placeholder="Enter Game ID"
+        required
+    >
+
+    <input
+        type="number"
+        name="limit"
+        placeholder="Limit (optional)"
+    >
+
+    <button type="submit">
+        Fetch Leaderboard
+    </button>
+
+</form> 
+
+
+    {% if game %}
+
+        <!-- Game Name -->
+
+        <div class="game-title">
+            GAME : {{ game.game_name }}
+        </div>
+
+
+        <!-- Leaderboard Table -->
+
+        <table class="leaderboard-table">
+
+            <tr>
+                <th>Rank</th>
+                <th>Username</th>
+                <th>Highest Score</th>
+                <th>Latest Score</th>
+            </tr>
+
+            {% for entry in leaderboard %}
+
+            <tr>
+
+                <td>
+                    <span class="rank-badge">
+                        #{{ forloop.counter }}
+                    </span>
+                </td>
+
+                <td>
+                    {{ entry.user.username }}
+                </td>
+
+                <td>
+                    {{ entry.highest_score }}
+                </td>
+
+                <td>
+                    {{ entry.latest_score }}
+                </td>
+
+            </tr>
+
+            {% empty %}
+
+            <tr>
+
+                <td colspan="4">
+                    No leaderboard data available.
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    {% else %}
+
+    {% if game_not_found %}
+
+        <div class="no-data">
+            Leaderboard not available for this Game ID
+        </div>
+
+    {% else %}
+
+        <div class="no-data">
+            Enter a Game ID to view leaderboard
+        </div>
+
+    {% endif %}
+
+{% endif %}
+
+</div>
+
+{% endblock %}
